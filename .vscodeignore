@@ -1,0 +1,7 @@
+.vscode/**
+src/**
+tsconfig.json
+.gitignore
+*.md
+!README.md
+node_modules/**

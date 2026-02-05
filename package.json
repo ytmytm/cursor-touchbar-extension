@@ -1,0 +1,191 @@
+{
+  "name": "cursor-touchbar",
+  "displayName": "Cursor Touch Bar",
+  "description": "Context-aware Touch Bar buttons for Cursor on macOS: Editor, Terminal, and Agent modes.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "repository": { "type": "git", "url": "https://github.com/local/cursor-touchbar-extension" },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.52.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursorTouchbar.addToChat",
+        "title": "\uD83D\uDCAC Chat"
+      },
+      {
+        "command": "cursorTouchbar.generate",
+        "title": "\u2728 Gen"
+      },
+      {
+        "command": "cursorTouchbar.generateTerminal",
+        "title": "\u2728 Gen"
+      },
+      {
+        "command": "cursorTouchbar.switchMode",
+        "title": "\u2699 Mode"
+      },
+      {
+        "command": "cursorTouchbar.switchModel",
+        "title": "\u2696 Model"
+      },
+      {
+        "command": "cursorTouchbar.newAgent",
+        "title": "+"
+      },
+      {
+        "command": "cursorTouchbar.voiceInput",
+        "title": "\uD83C\uDFA4"
+      },
+      {
+        "command": "cursorTouchbar.previousAgent",
+        "title": "\uD83D\uDCAC \u25C0"
+      },
+      {
+        "command": "cursorTouchbar.nextAgent",
+        "title": "\uD83D\uDCAC \u25B6"
+      },
+      {
+        "command": "cursorTouchbar.newTerminal",
+        "title": "+"
+      },
+        {
+          "command": "cursorTouchbar.openCommandPalette",
+          "title": "\u2318 >"
+        }
+      ],
+    "menus": {
+      "touchBar": [
+        {
+          "command": "cursorTouchbar.generate",
+          "when": "editorTextFocus && !terminalFocus && !inChatInput && !composerFocused && activeEditor != 'workbench.editor.composer'",
+          "group": "cursor-1-editor-a-gen"
+        },
+        {
+          "command": "cursorTouchbar.addToChat",
+          "when": "editorTextFocus && !terminalFocus && !inChatInput && !composerFocused && activeEditor != 'workbench.editor.composer'",
+          "group": "cursor-1-editor-b-chat"
+        },
+        {
+          "command": "cursorTouchbar.voiceInput",
+          "when": "editorTextFocus && !terminalFocus && !inChatInput && !composerFocused && activeEditor != 'workbench.editor.composer'",
+          "group": "cursor-1-editor-c-voice"
+        },
+        {
+          "command": "cursorTouchbar.generateTerminal",
+          "when": "terminalFocus || terminalFocusInAny || (panelFocus && !(focusedView =~ /^workbench.panel.aichat.view/) && !composerFocused)",
+          "group": "cursor-2-terminal-a-gen"
+        },
+        {
+          "command": "cursorTouchbar.addToChat",
+          "when": "terminalFocus || terminalFocusInAny || (panelFocus && !(focusedView =~ /^workbench.panel.aichat.view/) && !composerFocused)",
+          "group": "cursor-2-terminal-b-chat"
+        },
+        {
+          "command": "cursorTouchbar.newTerminal",
+          "when": "terminalFocus || terminalFocusInAny || (panelFocus && !(focusedView =~ /^workbench.panel.aichat.view/) && !composerFocused)",
+          "group": "cursor-2-terminal-c-new"
+        },
+        {
+          "command": "cursorTouchbar.switchMode",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent"
+        },
+        {
+          "command": "cursorTouchbar.switchModel",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent"
+        },
+        {
+          "command": "cursorTouchbar.newAgent",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent"
+        },
+        {
+          "command": "cursorTouchbar.voiceInput",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent"
+        },
+        {
+          "command": "cursorTouchbar.previousAgent",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent-a-prev"
+        },
+        {
+          "command": "cursorTouchbar.nextAgent",
+          "when": "composerFocused || agentsPaneFocused || activeEditor == 'workbench.editor.composer' || focusedView =~ /^workbench.panel.aichat.view/ || inChatInput || composerIsVisible",
+          "group": "cursor-3-agent-b-next"
+        },
+        {
+          "command": "cursorTouchbar.openCommandPalette",
+          "when": "true",
+          "group": "cursor-4-palette"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cursor Touch Bar",
+      "properties": {
+        "cursorTouchbar.commands.addToChat": {
+          "type": "string",
+          "default": "aichat.newchataction",
+          "description": "Command ID for Add to chat (Cmd+L). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.generate": {
+          "type": "string",
+          "default": "aipopup.action.modal.generate",
+          "description": "Command ID for Generate in editor (Cmd+K). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.generateTerminal": {
+          "type": "string",
+          "default": "cursorai.action.generateInTerminal",
+          "description": "Command ID for Generate in terminal (Cmd+K). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.switchMode": {
+          "type": "string",
+          "default": "composer.openModeMenu",
+          "description": "Command ID for Plan/Agent/Ask/Debug (Cmd+.). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.switchModel": {
+          "type": "string",
+          "default": "composer.openModelToggle",
+          "description": "Command ID for model switch (Cmd+/ in composer). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.newAgent": {
+          "type": "string",
+          "default": "composer.createNewComposerTab",
+          "description": "Command ID for New agent (Cmd+N). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.nextAgent": {
+          "type": "string",
+          "default": "composer.nextChatTab",
+          "description": "Command ID for next agent (Cmd+] in composer). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.previousAgent": {
+          "type": "string",
+          "default": "composer.previousChatTab",
+          "description": "Command ID for previous agent (Cmd+[ in composer). From default-keybindings.json."
+        },
+        "cursorTouchbar.commands.voiceInput": {
+          "type": "string",
+          "default": "composer.toggleVoiceDictation",
+          "description": "Command ID for voice input in Composer (Shift+Cmd+Space). From default-keybindings.json."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.52.0",
+    "typescript": "^4.9.0"
+  }
+}
