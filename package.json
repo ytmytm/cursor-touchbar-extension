@@ -36,7 +36,7 @@
       },
       {
         "command": "cursorTouchbar.newAgent",
-        "title": "+"
+        "title": "\u2295"
       },
       {
         "command": "cursorTouchbar.voiceInput",
@@ -52,7 +52,7 @@
       },
       {
         "command": "cursorTouchbar.newTerminal",
-        "title": "+"
+        "title": "\u2295"
       },
         {
           "command": "cursorTouchbar.openCommandPalette",
