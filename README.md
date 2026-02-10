@@ -58,10 +58,9 @@ This compiles TypeScript to `dist/extension.js`.
 
 **Option B – Install from VSIX**
 
-1. Install the packaging tool: `npm install -g @vscode/vsce`
-2. From the extension folder: `vsce package`
-3. In Cursor: **Extensions** → **…** (menu) or Command Palette (Cmd+Shift+P) → **Extensions: Install from VSIX…** → select the generated `.vsix` file.
-4. Reload Cursor.
+1. Build the package: `npm install -g @vscode/vsce && vsce package` (from the extension folder), or [download the latest `.vsix` from Releases](https://github.com/ytmytm/cursor-touchbar-extension/releases).
+2. Install: `cursor --install-extension ./cursor-touchbar-0.1.0.vsix` (adjust the filename to match the built or downloaded `.vsix`).
+3. Reload Cursor.
 
 ## Where default command IDs come from
 
